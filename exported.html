@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>牛牛的小站</title>
+
+<!-- 字体引入（jsDelivr 加速） -->
+<style>
+@font-face {
+    font-family: 'CangEr';
+    src: url("https://cdn.jsdelivr.net/gh/niuniu65678/Zhilian-niuniu@main/CangErYuYangTiW05-2.ttf") format('truetype');
+}
+
+/* ===== 基础 ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+}
+
+body {
+    font-family: 'CangEr', 'PingFang SC', sans-serif;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+    background-size: 400% 400%;
+    animation: bgFlow 12s ease infinite;
+    min-height: 100vh;
+    padding-bottom: 320px;
+}
+
+@keyframes bgFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== iOS 26 液态玻璃 ===== */
+.liquid-glass {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        0 8px 32px rgba(0,0,0,0.1);
+    transition: 
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.liquid-glass:active {
+    transform: scale(0.96);
+    box-shadow: 
+        inset 0 1px 0 rgba(255,255,255,0.3),
+        0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* ===== 顶部栏 ===== */
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 0 0 20px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu-icon {
+    font-size: 26px;
+    color: #4263eb;
+    cursor: pointer;
+}
+
+.logo {
+    flex: 1;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* ===== 侧边栏 ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    border-radius: 0 20px 20px 0;
+    transition: left 0.4s ease;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar-close-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #3b82f6;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+/* ===== 侧边栏菜单（纯文字链接）===== */
+.sidebar-menu {
+    width: 100%;
+    text-align: center;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 14px 0;
+    font-size: 18px;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ===== 主内容 ===== */
+.main-content {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.main-title {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.main-btn {
+    display: block;
+    width: 80%;
+    max-width: 320px;
+    margin: 12px auto;
+    padding: 16px;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 18px;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+/* ===== 主页面公众号 ===== */
+.gzh-section {
+    margin-top: 20px;
+    padding: 25px 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.gzh-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.gzh-subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 18px;
+}
+
+.gzh-btn {
+    display: inline-block;
+    padding: 12px 40px;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ===== xtc 浏览器 ===== */
+.xtc-section {
+    margin-top: 20px;
+    padding: 25px 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.xtc-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.xtc-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.xtc-tip {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 15px;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 顶部 -->
+<nav class="navbar liquid-glass">
+    <div class="menu-icon" id="menuIcon">☰</div>
+    <div class="logo">牛牛的小站</div>
+</nav>
+
+<!-- 侧边栏 -->
+<aside class="sidebar liquid-glass" id="sidebar">
+    <div class="sidebar-close-btn liquid-glass" id="closeBtn">×</div>
+
+    <!-- ✅ 侧边栏链接已全部接通 -->
+    <nav class="sidebar-menu">
+        <a href="#">首页</a>
+        <a href="https://niuniu-ksn.mysxl.cn" target="_blank">公众号</a>
+        <a href="https://niuniu-ksn.mysxl.cn" target="_blank">xtc浏览器链接</a>
+        <a href="https://niuniu-ksn.mysxl.cn" target="_blank">博客</a>
+        <a href="https://niuniugame.pages.dev/" target="_blank">电脑不大</a>
+    </nav>
+</aside>
+
+<!-- 主页面 -->
+<main class="main-content">
+    <h1 class="main-title">牛牛的小站</h1>
+
+    <a href="https://niuniu-ksn.mysxl.cn" class="main-btn liquid-glass" target="_blank">
+        了解 KSN 组
+    </a>
+
+    <a href="https://niuniugame.pages.dev/" class="main-btn liquid-glass" target="_blank">
+        龟兔赛跑
+    </a>
+
+    <!-- 主页面公众号入口 -->
+    <div class="gzh-section liquid-glass">
+        <div class="gzh-title">公众号快捷入口</div>
+        <div class="gzh-subtitle">点击下方按钮前往公众号</div>
+        <a href="https://niuniu-ksn.mysxl.cn" class="gzh-btn liquid-glass" target="_blank">
+            进入公众号
+        </a>
+    </div>
+
+    <!-- xtc 浏览器下载模块 -->
+    <div class="xtc-section liquid-glass">
+        <div class="xtc-title">xtc 浏览器链接（最新版本已失效）</div>
+        <div class="xtc-desc">要求：具有移动热点功能的 Windows 10 及以上电脑</div>
+        <a href="#" class="main-btn liquid-glass">点击下载</a>
+
+        <div class="xtc-desc" style="margin-top:15px;">
+            第二个：要求同上<br>
+            如遇问题请在 GitHub 提交 Issue，附截图/视频与错误信息。<br>
+            建议：先尝试 1.0.0 Build 0，如有问题请换用 1.0.0 Build 7151412。
+        </div>
+        <a href="#" class="main-btn liquid-glass">下载（密码：1234）</a>
+
+        <div class="xtc-tip">
+            温馨提示：请确保电脑系统符合要求，必要时关闭防火墙或以管理员身份运行。
+        </div>
+    </div>
+</main>
+
+<script>
+const menuIcon = document.getElementById('menuIcon');
+const closeBtn = document.getElementById('closeBtn');
+const sidebar = document.getElementById('sidebar');
+
+menuIcon.onclick = () => sidebar.classList.add('active');
+closeBtn.onclick = () => sidebar.classList.remove('active');
+
+document.onclick = (e) => {
+    if (!sidebar.contains(e.target) && e.target !== menuIcon) {
+        sidebar.classList.remove('active');
+    }
+};
+</script>
+
+</body>
+</html>
